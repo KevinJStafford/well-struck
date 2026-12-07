@@ -14,187 +14,273 @@
       content="A Football Podcast From Soccer People. Presented by Two Footed Media."
     />
     <meta property="og:image" content="/branding/hero-mark.jpg" />
-    <meta name="theme-color" content="#0a120c" />
+    <meta name="theme-color" content="#1a4a22" />
     <link rel="icon" type="image/jpeg" href="/branding/mark-256.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-
     <header class="site-nav">
       <a class="nav-brand" href="#top" aria-label="Well Struck home">
         <img src="/branding/mark-256.jpg" alt="" width="36" height="36" />
         <span>Well Struck!</span>
       </a>
       <nav aria-label="Primary">
-        <a href="#listen">Listen</a>
         <a href="#youtube">Watch</a>
+        <a href="#listen">Listen</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-brand">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            src="/branding/hero-mark.jpg"
-            alt=""
-            width="1080"
-            height="1080"
-            fetchpriority="high"
-          />
-          <div class="hero-scrim"></div>
-        </div>
-        <div class="hero-atmosphere" aria-hidden="true">
-          <div class="turf-glow"></div>
-          <div class="burst burst-a"></div>
-          <div class="burst burst-b"></div>
+      <section class="hero pitch" aria-labelledby="hero-brand">
+        <div class="crowd" aria-hidden="true"></div>
+        <div class="pitch-lines" aria-hidden="true"></div>
+        <div class="sprites" aria-hidden="true">
+          <svg class="sprite sprite-home" viewBox="0 0 16 24" shape-rendering="crispEdges">
+            <rect x="5" y="0" width="6" height="2" fill="#2a2118" />
+            <rect x="5" y="2" width="6" height="5" fill="#f1c27d" />
+            <rect x="6" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="9" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="4" y="7" width="8" height="6" fill="#f5d742" />
+            <rect x="2" y="8" width="2" height="3" fill="#f5d742" />
+            <rect x="12" y="8" width="2" height="3" fill="#f5d742" />
+            <rect x="5" y="13" width="6" height="3" fill="#1a1208" />
+            <rect x="5" y="16" width="2" height="4" fill="#f1c27d" />
+            <rect x="9" y="16" width="2" height="4" fill="#f1c27d" />
+            <rect x="5" y="19" width="2" height="3" fill="#f5d742" />
+            <rect x="9" y="19" width="2" height="3" fill="#f5d742" />
+            <rect x="4" y="22" width="4" height="2" fill="#1a1208" />
+            <rect x="9" y="22" width="4" height="2" fill="#1a1208" />
+          </svg>
+          <svg class="sprite ball" viewBox="0 0 8 8" shape-rendering="crispEdges">
+            <rect x="2" y="0" width="4" height="1" fill="#f7f7f2" />
+            <rect x="1" y="1" width="6" height="1" fill="#f7f7f2" />
+            <rect x="0" y="2" width="8" height="4" fill="#f7f7f2" />
+            <rect x="1" y="6" width="6" height="1" fill="#f7f7f2" />
+            <rect x="2" y="7" width="4" height="1" fill="#f7f7f2" />
+            <rect x="3" y="2" width="2" height="2" fill="#1a1208" />
+            <rect x="2" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="5" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="3" y="5" width="2" height="1" fill="#1a1208" />
+          </svg>
+          <svg class="sprite sprite-away" viewBox="0 0 16 24" shape-rendering="crispEdges">
+            <rect x="5" y="0" width="6" height="2" fill="#1a1208" />
+            <rect x="5" y="2" width="6" height="5" fill="#f1c27d" />
+            <rect x="6" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="9" y="4" width="1" height="1" fill="#1a1208" />
+            <rect x="4" y="7" width="8" height="6" fill="#3ecf6e" />
+            <rect x="2" y="8" width="2" height="3" fill="#3ecf6e" />
+            <rect x="12" y="7" width="2" height="4" fill="#3ecf6e" />
+            <rect x="5" y="13" width="6" height="3" fill="#1a1208" />
+            <rect x="5" y="16" width="2" height="4" fill="#f1c27d" />
+            <rect x="9" y="16" width="2" height="4" fill="#f1c27d" />
+            <rect x="5" y="19" width="2" height="3" fill="#3ecf6e" />
+            <rect x="9" y="19" width="2" height="3" fill="#3ecf6e" />
+            <rect x="4" y="22" width="4" height="2" fill="#1a1208" />
+            <rect x="8" y="22" width="5" height="2" fill="#1a1208" />
+          </svg>
         </div>
 
         <div class="hero-copy">
-          <p class="eyebrow mono">Presented by Two Footed Media</p>
-          <h1 id="hero-brand" class="brand-title">Well Struck!</h1>
+          <p class="eyebrow">Presented by Two Footed Media</p>
+          <h1 id="hero-brand" class="brand-title">Well<br />Struck!</h1>
           <p class="tagline">A Football Podcast From Soccer People.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#listen">Listen now</a>
-            <a
-              class="btn btn-ghost"
-              href="https://www.youtube.com/@Well-Struck"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Watch on YouTube</a
-            >
+            <a class="btn btn-primary" href="#youtube">Kick off</a>
+            <a class="btn btn-ghost" href="#listen">Team sheet</a>
           </div>
+        </div>
+      </section>
+
+      <section id="youtube" class="section watch pitch" aria-labelledby="youtube-heading">
+        <div class="section-intro">
+          <p class="eyebrow">On the pitch</p>
+          <h2 id="youtube-heading">Matchday</h2>
+          <p class="lede">
+            The latest episode on the playlist is cued up. Pick another fixture from the sheet.
+          </p>
+        </div>
+
+        <div class="cabinet" data-reveal>
+          <div class="bezel">
+            <div class="hud">
+              <div class="clock-badge" role="timer" aria-label="Playback time 0:00">
+                <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                  <rect x="6" y="0" width="4" height="2" fill="#f5d742" />
+                  <rect x="7" y="2" width="2" height="1" fill="#f5d742" />
+                  <rect x="2" y="3" width="12" height="2" fill="#f7f7f2" />
+                  <rect x="1" y="5" width="14" height="8" fill="#f7f7f2" />
+                  <rect x="2" y="13" width="12" height="2" fill="#f7f7f2" />
+                  <rect x="3" y="6" width="10" height="7" fill="#101208" />
+                  <rect x="7" y="7" width="2" height="3" fill="#f5d742" />
+                  <rect x="7" y="9" width="4" height="2" fill="#f5d742" />
+                </svg>
+                <span id="match-clock">0:00</span>
+              </div>
+              <div class="scoreboard" aria-hidden="true">
+                <span class="team">WELL</span>
+                <span class="score">0</span>
+                <span class="dash">-</span>
+                <span class="score">0</span>
+                <span class="team">STRUCK</span>
+              </div>
+            </div>
+            <p id="now-title" class="now-line">Loading the latest tape…</p>
+            <div class="screen">
+              <div id="yt-mount"></div>
+            </div>
+            <div class="player-card">
+              <div class="cam" aria-hidden="true">
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="1" y="4" width="10" height="8" fill="#f7f7f2" />
+                  <rect x="11" y="6" width="4" height="4" fill="#f7f7f2" />
+                  <rect x="3" y="6" width="4" height="4" fill="#101208" />
+                  <rect x="4" y="7" width="2" height="2" fill="#7ee7ff" />
+                </svg>
+              </div>
+              <div class="player-meta">
+                <p id="player-tag" class="player-tag">STRIKER</p>
+                <div
+                  class="stamina"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  aria-label="Playback progress"
+                >
+                  <span id="stamina-fill"></span>
+                </div>
+              </div>
+              <div class="pad" role="group" aria-label="Playback controls">
+                <button type="button" id="btn-prev" class="pad-btn" disabled>Prev</button>
+                <button type="button" id="btn-play" class="pad-btn pad-main" disabled>Play</button>
+                <button type="button" id="btn-next" class="pad-btn" disabled>Next</button>
+                <button type="button" id="btn-mute" class="pad-btn" disabled>Mute</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sheet" aria-labelledby="sheet-title">
+            <div class="sheet-body">
+              <div class="sheet-head">
+                <div>
+                  <p id="sheet-title" class="sheet-title">Fixtures</p>
+                  <p id="tape-count" class="sheet-count">—</p>
+                </div>
+                <div class="filters" role="group" aria-label="Filter tapes">
+                  <button type="button" data-filter="all" aria-pressed="true">All</button>
+                  <button type="button" data-filter="full" aria-pressed="false">Matches</button>
+                </div>
+              </div>
+              <ul id="fixture-list" class="fixture-list"></ul>
+            </div>
+          </aside>
+        </div>
+        <p id="play-status" class="visually-hidden" aria-live="polite"></p>
+
+        <div class="yt-cta">
+          <a
+            class="btn btn-ghost"
+            href="https://www.youtube.com/@Well-Struck"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open the channel</a
+          >
         </div>
       </section>
 
       <section id="listen" class="section listen" aria-labelledby="listen-heading">
         <div class="section-intro">
-          <p class="eyebrow mono">Where to find us</p>
-          <h2 id="listen-heading">Listen</h2>
+          <p class="eyebrow">Where to find us</p>
+          <h2 id="listen-heading">Team sheet</h2>
           <p class="lede">
             Catch every episode on Spotify, dig the newsletter, and follow the
             feed wherever you scroll.
           </p>
         </div>
 
-        <div class="window" data-reveal>
-          <div class="window-bar">
-            <span class="dots" aria-hidden="true"></span>
-            <span class="window-title mono">WELLSTRUCK.TWOFOOTEDMEDIA.COM</span>
-          </div>
-          <ul class="platform-list">
-            <li>
-              <a
-                href="https://open.spotify.com/show/1Ud4H6k70wprlI4rpccLL7?si=IFLJsejaQzuki6cojI15Ow&utm_source=copy-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">Spotify</span>
-                <span class="platform-meta mono">Full episodes</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://wellstruck.twofootedmedia.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">Well Struck! Newsletter</span>
-                <span class="platform-meta mono">beehiiv</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.youtube.com/@Well-Struck"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">YouTube</span>
-                <span class="platform-meta mono">@Well-Struck</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.instagram.com/wellstruckpod/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">Instagram</span>
-                <span class="platform-meta mono">@wellstruckpod</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.threads.net/@wellstruckpod"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">Threads</span>
-                <span class="platform-meta mono">@wellstruckpod</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.tiktok.com/@well.struck"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="platform-name">TikTok</span>
-                <span class="platform-meta mono">@well.struck</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="youtube" class="section youtube" aria-labelledby="youtube-heading">
-        <div class="section-intro">
-          <p class="eyebrow mono">On the pitch</p>
-          <h2 id="youtube-heading">Latest on YouTube</h2>
-          <p class="lede">
-            Fresh takes from the channel.
-          </p>
-        </div>
-
-        <div class="yt-frame" data-reveal>
-          <div class="window-bar yt-bar">
-            <span class="dots" aria-hidden="true"></span>
-            <span class="window-title mono">YOUTUBE.COM/@WELL-STRUCK</span>
-          </div>
-          <div class="yt-embed">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/videoseries?list=PLeqLc5Lf0YFE"
-              title="Latest Well Struck episode on YouTube"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <div class="yt-cta">
+        <ol class="team-sheet" data-reveal>
+          <li>
             <a
-              class="btn btn-primary"
+              href="https://open.spotify.com/show/1Ud4H6k70wprlI4rpccLL7?si=IFLJsejaQzuki6cojI15Ow&utm_source=copy-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="shirt">01</span>
+              <span class="platform-name">Spotify</span>
+              <span class="platform-meta">Full episodes</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wellstruck.twofootedmedia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="shirt">02</span>
+              <span class="platform-name">Well Struck! Newsletter</span>
+              <span class="platform-meta">beehiiv</span>
+            </a>
+          </li>
+          <li>
+            <a
               href="https://www.youtube.com/@Well-Struck"
               target="_blank"
               rel="noopener noreferrer"
-              >Open the channel</a
             >
-          </div>
-        </div>
+              <span class="shirt">03</span>
+              <span class="platform-name">YouTube</span>
+              <span class="platform-meta">@Well-Struck</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/wellstruckpod/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="shirt">04</span>
+              <span class="platform-name">Instagram</span>
+              <span class="platform-meta">@wellstruckpod</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.threads.net/@wellstruckpod"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="shirt">05</span>
+              <span class="platform-name">Threads</span>
+              <span class="platform-meta">@wellstruckpod</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.tiktok.com/@well.struck"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="shirt">06</span>
+              <span class="platform-name">TikTok</span>
+              <span class="platform-meta">@well.struck</span>
+            </a>
+          </li>
+        </ol>
       </section>
 
-      <section id="about" class="section about" aria-labelledby="about-heading">
+      <section id="about" class="section about stand" aria-labelledby="about-heading">
+        <div class="crowd" aria-hidden="true"></div>
         <div class="about-grid" data-reveal>
-          <div>
-            <p class="eyebrow mono">The show</p>
+          <div class="hoarding">
+            <p class="eyebrow">The show</p>
             <h2 id="about-heading">About</h2>
             <p class="lede">
               Honest football talk, and zero fluff. By soccer people for soccer people.
@@ -217,9 +303,9 @@
         </div>
       </section>
 
-      <section id="contact" class="section contact" aria-labelledby="contact-heading">
-        <div class="contact-panel" data-reveal>
-          <p class="eyebrow mono">Say hello</p>
+      <section id="contact" class="section contact wall" aria-labelledby="contact-heading">
+        <div class="hoarding contact-panel" data-reveal>
+          <p class="eyebrow">Say hello</p>
           <h2 id="contact-heading">Contact</h2>
           <p class="lede">Bookings, press, and collabs. Drop a line.</p>
           <a class="btn btn-primary contact-mail" href="mailto:kevin@twofootedmedia.com"
@@ -230,10 +316,11 @@
     </main>
 
     <footer class="site-footer">
+      <p class="footer-mark">Full time</p>
       <p>
         <strong>Well Struck!</strong> · A Football Podcast From Soccer People.
       </p>
-      <p class="mono">Presented by Two Footed Media · wellstruckpod.com</p>
+      <p class="footer-meta">Presented by Two Footed Media · wellstruckpod.com</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
