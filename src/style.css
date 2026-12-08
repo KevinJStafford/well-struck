@@ -200,9 +200,13 @@ button {
 }
 
 .pitch-lines::after {
-  left: 50%;
-  height: 100%;
-  margin-top: -50%;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1.5px);
+  width: 0;
+  height: auto;
+  margin: 0;
+  border-width: 0 0 0 3px;
 }
 
 .sprites {
