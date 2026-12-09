@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 const fallbackPath = join(dirname(fileURLToPath(import.meta.url)), 'src/playlist.json')
-const playlistBrowseId = 'VLPLeqLc5Lf0YFE'
+const playlistId = 'PLeqLc5Lf0YFE'
+const playlistBrowseId = `VL${playlistId}`
 const virtualId = 'virtual:playlist'
 const resolvedId = '\0virtual:playlist'
 
@@ -149,7 +150,10 @@ function playlistPlugin() {
     load(id) {
       if (id !== resolvedId) return
       pending ??= loadPlaylist()
-      return pending.then((episodes) => `export default ${JSON.stringify(episodes)}`)
+      return pending.then(
+        (episodes) =>
+          `export const playlistId = ${JSON.stringify(playlistId)}\nexport default ${JSON.stringify(episodes)}`
+      )
     },
   }
 }

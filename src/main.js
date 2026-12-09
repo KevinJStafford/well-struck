@@ -1,4 +1,4 @@
-import episodes from "virtual:playlist";
+import bakedEpisodes, { playlistId } from "virtual:playlist";
 
 const revealEls = document.querySelectorAll("[data-reveal]");
 
@@ -36,12 +36,15 @@ const nextBtn = document.querySelector("#btn-next");
 const muteBtn = document.querySelector("#btn-mute");
 const filterBtns = document.querySelectorAll("[data-filter]");
 
-if (listEl && mount && episodes.length) {
+if (listEl && mount && bakedEpisodes.length) {
   let filter = "all";
   let index = 0;
   let player = null;
   let ready = false;
   let pendingPlay = false;
+  let playlistSynced = false;
+  let userChose = false;
+  let episodes = bakedEpisodes.map((episode) => ({ ...episode }));
 
   const visible = () => episodes.filter((episode) => filter === "all" || episode.full);
 
@@ -67,9 +70,9 @@ if (listEl && mount && episodes.length) {
   };
 
   const updateChrome = (episode) => {
-    titleEl.textContent = episode.title;
-    tagEl.textContent = shortName(episode.title);
-    statusEl.textContent = `Now playing ${episode.title}`;
+    titleEl.textContent = episode.title || "Loading the latest tape…";
+    tagEl.textContent = episode.title ? shortName(episode.title) : "STRIKER";
+    statusEl.textContent = episode.title ? `Now playing ${episode.title}` : "Loading the latest tape";
     const frame = player?.getIframe?.();
     if (frame) frame.title = `Well Struck: ${episode.title}`;
   };
@@ -105,7 +108,7 @@ if (listEl && mount && episodes.length) {
 
       const name = document.createElement("span");
       name.className = "fix-title";
-      name.textContent = episode.title;
+      name.textContent = episode.title || "Loading…";
 
       const meta = document.createElement("span");
       meta.className = "fix-meta";
@@ -125,6 +128,7 @@ if (listEl && mount && episodes.length) {
   };
 
   const choose = (episode, autoplay) => {
+    userChose = true;
     const nextIndex = episodes.findIndex((item) => item.id === episode.id);
     if (nextIndex < 0) return;
     index = nextIndex;
@@ -168,6 +172,8 @@ if (listEl && mount && episodes.length) {
 
   const tick = () => {
     if (!ready) return;
+    syncPlaylist();
+    applyPlayerDetails();
     try {
       const current = player.getCurrentTime() || 0;
       const duration = player.getDuration() || 0;
@@ -182,6 +188,92 @@ if (listEl && mount && episodes.length) {
     }
   };
 
+  const knownEpisodes = new Map(bakedEpisodes.map((episode) => [episode.id, episode]));
+
+  const episodeFromId = (id) => {
+    const known = knownEpisodes.get(id);
+    if (known) return { ...known };
+    return { id, title: "", length: "", seconds: 0, when: "", full: false };
+  };
+
+  const applyPlayerDetails = () => {
+    if (!player?.getVideoData) return;
+    let data = {};
+    let seconds = 0;
+    try {
+      data = player.getVideoData() || {};
+      seconds = Math.round(player.getDuration() || 0);
+    } catch {
+      return;
+    }
+    if (!data.video_id) return;
+    const episode = episodes.find((item) => item.id === data.video_id);
+    if (!episode) return;
+    let changed = false;
+    if (data.title && !episode.title) {
+      episode.title = data.title;
+      changed = true;
+    }
+    if (!episode.seconds && seconds) {
+      episode.seconds = seconds;
+      episode.length = formatTime(seconds);
+      episode.full = seconds >= 600;
+      changed = true;
+    }
+    if (!changed) return;
+    if (episodes[index]?.id === episode.id) updateChrome(episode);
+    renderList();
+  };
+
+  const fillMissingTitles = () => {
+    for (const episode of episodes) {
+      if (episode.title) continue;
+      const id = episode.id;
+      fetch(
+        `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`
+      )
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (!data?.title) return;
+          const current = episodes.find((item) => item.id === id);
+          if (!current || current.title) return;
+          current.title = data.title;
+          if (episodes[index]?.id === id) updateChrome(current);
+          renderList();
+        })
+        .catch(() => {});
+    }
+  };
+
+  const syncPlaylist = () => {
+    if (playlistSynced || !player?.getPlaylist) return;
+    let ids = [];
+    let data = {};
+    let playlistIndex = 0;
+    try {
+      ids = player.getPlaylist() || [];
+      data = player.getVideoData() || {};
+      playlistIndex = player.getPlaylistIndex() || 0;
+    } catch {
+      return;
+    }
+    const unique = [...new Set(ids.filter((id) => typeof id === "string" && id))];
+    if (!unique.length) return;
+    playlistSynced = true;
+    const selectedId = userChose
+      ? episodes[index]?.id
+      : data.video_id || unique[playlistIndex] || unique[0];
+    episodes = unique.map(episodeFromId);
+    const playing = episodes.find((episode) => episode.id === data.video_id);
+    if (playing && data.title && !playing.title) playing.title = data.title;
+    const nextIndex = episodes.findIndex((episode) => episode.id === selectedId);
+    index = nextIndex >= 0 ? nextIndex : 0;
+    renderList();
+    updateChrome(episodes[index]);
+    fillMissingTitles();
+    applyPlayerDetails();
+  };
+
   const onReady = (event) => {
     player = event.target;
     ready = true;
@@ -192,30 +284,34 @@ if (listEl && mount && episodes.length) {
     );
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     setControlsEnabled(true);
-    const episode = episodes[index];
-    updateChrome(episode);
-    if (pendingPlay || episode.id !== episodes[0].id) {
-      if (pendingPlay) player.loadVideoById(episode.id);
-      else player.cueVideoById(episode.id);
-    }
+    if (pendingPlay) player.loadVideoById(episodes[index].id);
+    else if (player.getPlayerState() === window.YT.PlayerState.PLAYING) player.pauseVideo();
+    syncPlaylist();
+    if (!playlistSynced) updateChrome(episodes[index]);
     syncTransport();
   };
 
   const createPlayer = () => {
     player = new window.YT.Player("yt-mount", {
-      videoId: episodes[0].id,
       host: "https://www.youtube-nocookie.com",
       width: "100%",
       height: "100%",
       playerVars: {
+        listType: "playlist",
+        list: playlistId,
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
+        autoplay: 0,
         origin: window.location.origin,
       },
       events: {
         onReady,
-        onStateChange: syncTransport,
+        onStateChange: () => {
+          syncTransport();
+          syncPlaylist();
+          applyPlayerDetails();
+        },
       },
     });
   };
@@ -256,7 +352,6 @@ if (listEl && mount && episodes.length) {
   });
 
   renderList();
-  updateChrome(episodes[0]);
   window.setInterval(tick, 500);
 
   if (window.YT?.Player) createPlayer();
